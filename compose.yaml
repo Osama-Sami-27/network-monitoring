@@ -1,0 +1,11 @@
+services:
+  monitor:
+    build: .
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      - TZ=Africa/Cairo
+    volumes:
+      - ./devices.txt:/app/devices.txt:ro
+      - ./logs:/app/logs
+      - ./state:/app/state
